@@ -1,0 +1,44 @@
+Case ID,Requirement,Technique,Scenario,Preconditions,Steps,Test Data,Expected Result
+TC-001,R01,EP,Valid active login,Active faculty account,Open login; enter credentials; submit,faculty01 / valid private password,Login succeeds and Faculty dashboard opens
+TC-002,R01,EP,Wrong password,Active account,Submit login with wrong password,faculty01 / invalid,Login rejected; no authenticated session
+TC-003,R01,EP,Unknown account,Login available,Submit nonexistent account,unknown01 / any,Login rejected without exposing account existence
+TC-004,R01,EP,Blank credentials,Login available,Leave both fields blank; submit,empty fields,Required validation; no login
+TC-005,R01,DT,Inactive account,inactive01 with correct password,Submit correct inactive credentials,inactive01,Access denied
+TC-006,R02,DT,Admin authorization: create a synthetic student,Admin logged in,create a synthetic student,Synthetic test records,Student creation succeeds
+TC-007,R02,DT,Faculty authorization: create a student through UI and direct request,Faculty logged in,create a student through UI and direct request,Synthetic test records,Student creation denied; no record created
+TC-008,R02,DT,Student authorization: open attendance edit URL and send edit request,Student logged in,open attendance edit URL and send edit request,Synthetic test records,Edit denied; attendance unchanged
+TC-009,R02,DT,Faculty authorization: mark attendance for assigned CSE101,Faculty logged in,mark attendance for assigned CSE101,Synthetic test records,Save succeeds
+TC-010,R02,DT,Faculty authorization: mark attendance for an unassigned course through direct request,Faculty logged in,mark attendance for an unassigned course through direct request,Synthetic test records,Save denied; no record created
+TC-011,R02,DT,Student authorization: request S002 attendance by changing record identifier,Student logged in,request S002 attendance by changing record identifier,Synthetic test records,Access denied; no S002 data returned
+TC-012,R03,BVA,Student ID length 0,Admin logged in; unique ID,Create student with given ID length and valid name,ID = <empty>; name = Test Student,Rejected; no student created
+TC-013,R03,BVA,Student ID length 1,Admin logged in; unique ID,Create student with given ID length and valid name,ID = A; name = Test Student,Accepted
+TC-014,R03,BVA,Student ID length 20,Admin logged in; unique ID,Create student with given ID length and valid name,ID = AAAAAAAAAAAAAAAAAAAA; name = Test Student,Accepted
+TC-015,R03,BVA,Student ID length 21,Admin logged in; unique ID,Create student with given ID length and valid name,ID = AAAAAAAAAAAAAAAAAAAAA; name = Test Student,Rejected; no student created
+TC-016,R03,EP,Duplicate student ID,S001 exists; Admin logged in,Create another student using S001,S001,Rejected; existing record unchanged
+TC-017,R03,EP,Blank student name,Admin logged in,Create unique student with empty name,S004 / empty name,Rejected; no student created
+TC-018,R04,BVA,Attendance date past,Assigned faculty; clean enrolled record,Mark Present on date relative to fixed test date,D + (-1) days,Accepted according to institution timezone
+TC-019,R04,BVA,Attendance date today,Assigned faculty; clean enrolled record,Mark Present on date relative to fixed test date,D + (0) days,Accepted according to institution timezone
+TC-020,R04,BVA,Attendance date future,Assigned faculty; clean enrolled record,Mark Present on date relative to fixed test date,D + (1) days,Rejected according to institution timezone
+TC-021,R04,EP,Invalid calendar date,Assigned faculty,Submit date via supported request validation path,2026-02-30,Rejected; no record created
+TC-022,R04,EP,Duplicate attendance,S001/CSE101/date already exists,Save same student/course/date again,Same composite key,No second record; explicit validation or documented update behavior
+TC-023,R05,EP,Attendance status Present,Assigned faculty; clean enrolled record,Submit attendance with given status,Present,Accepted
+TC-024,R05,EP,Attendance status Absent,Assigned faculty; clean enrolled record,Submit attendance with given status,Absent,Accepted
+TC-025,R05,EP,Attendance status Late,Assigned faculty; clean enrolled record,Submit attendance with given status,Late,Rejected; no record created
+TC-026,R05,EP,Attendance status <empty>,Assigned faculty; clean enrolled record,Submit attendance with given status,<empty>,Rejected; no record created
+TC-027,R05,DT,Unenrolled student,S003 not enrolled in CSE101,Submit attendance for S003/CSE101,S003 / CSE101 / today,Rejected; no record created
+TC-028,R06,BVA,Percentage 0/0,Seed exact aggregate or equivalent fixture,Open attendance summary; inspect percentage and eligibility,present=0; total=0,N/A; not eligible
+TC-029,R06,BVA,Percentage 0/20,Seed exact aggregate or equivalent fixture,Open attendance summary; inspect percentage and eligibility,present=0; total=20,0%; not eligible; eligibility before rounding
+TC-030,R06,BVA,Percentage 14/20,Seed exact aggregate or equivalent fixture,Open attendance summary; inspect percentage and eligibility,present=14; total=20,70%; not eligible; eligibility before rounding
+TC-031,R06,BVA,Percentage 15/20,Seed exact aggregate or equivalent fixture,Open attendance summary; inspect percentage and eligibility,present=15; total=20,75%; eligible; eligibility before rounding
+TC-032,R06,BVA,Percentage 16/20,Seed exact aggregate or equivalent fixture,Open attendance summary; inspect percentage and eligibility,present=16; total=20,80%; eligible; eligibility before rounding
+TC-033,R06,BVA,Percentage 20/20,Seed exact aggregate or equivalent fixture,Open attendance summary; inspect percentage and eligibility,present=20; total=20,100%; eligible; eligibility before rounding
+TC-034,R06,BVA,Percentage 7499/10000,Seed exact aggregate or equivalent fixture,Open attendance summary; inspect percentage and eligibility,present=7499; total=10000,74.99%; not eligible; eligibility before rounding
+TC-035,R07,ST,Draft → edit,Faculty logged in; record in Draft,edit via UI and verify server result,S001/CSE101,Draft
+TC-036,R07,ST,Draft → submit,Faculty logged in; record in Draft,submit via UI and verify server result,S001/CSE101,Submitted
+TC-037,R07,ST,Submitted → lock,Faculty logged in; record in Submitted,lock via UI and verify server result,S001/CSE101,Locked
+TC-038,R07,ST,Locked → edit,Faculty logged in; record in Locked,edit via UI and verify server result,S001/CSE101,Locked; edit rejected
+TC-039,R07,ST,Locked → reopen,Admin logged in; record in Locked,reopen via UI and verify server result,S001/CSE101,Draft
+TC-040,R07,ST,Locked → reopen,Faculty logged in; record in Locked,reopen via UI and verify server result,S001/CSE101,Locked; request rejected
+TC-041,R08,Functional,Filtered report,Seed two courses and dates inside/outside range,Filter CSE101 and inclusive date range; compare rows,CSE101; D-7 to D,Only matching rows; start/end dates included; totals reconcile
+TC-042,R08,Functional,CSV export,Filtered report displayed,Export CSV; compare rows and totals to report,Same filters,Export matches visible filtered data and totals
+TC-043,R09,Negative,Logout invalidates session,Faculty logged in,Log out; use browser Back; repeat previously authorized request,Prior session,Protected data/request unavailable after logout
