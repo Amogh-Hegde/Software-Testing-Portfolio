@@ -15,3 +15,6 @@ Browser smoke checks: loaded login page, signed in as faculty01, saved Present a
 No confirmed application defects were observed in this run. The rounding example is hypothetical and excluded from totals. The initial sandbox-restricted attempt could not bind a local socket; after localhost permission was granted, the unchanged suite completed with 51 passes. This was an environment issue, not an application defect.
 
 Coverage includes login, active accounts, role/record access, student input boundaries, dates, duplicate/status/enrollment validation, calculation boundaries, workflow transitions, report filters, CSV reconciliation and logout invalidation. Create-course and enrollment UI flows, broad browser compatibility, accessibility, load testing and security auditing need further coverage. Passing tests support the covered local demo behavior; they do not establish production readiness or satisfy all manual exit criteria.
+
+## Additional browser evidence
+UI-SCREENSHOT-001 on 25 November 2026 verified faculty login, attendance save, duplicate rejection, submission/locking, locked-edit rejection, student own-record display and cross-student denial. See [six captured screenshots](../07_Screenshots/README.md). These checks supplement the prior automated results; no automated suite was rerun for this documentation-only update.

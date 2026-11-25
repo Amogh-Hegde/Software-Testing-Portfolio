@@ -1,13 +1,21 @@
 # Software Testing Portfolio
 ## Student details
-- Team / student names: [Fill in]
-- USN / roll numbers: [Fill in]
-- Class / semester / section: [Fill in]
-- Institution: [Fill in]
-- Faculty: [Fill in]
+| Student name | USN |
+|---|---|
+| Amogh Hedde | 1MS23IS012 |
+| Chetan Raj | 1MS23IS033 |
+| Akash Raghu | 1MS23IS002 |
+| Girik Gangwani | 1MS23IS066 |
+
+- Semester: VII
+- Section: A
+- Institution: Ramaiah Institute of Technology
+- Faculty: Kavya KS
 - Subject: Software Testing
 - Application: Student Attendance Management System
-- Application URL / version / source commit: [Fill in before execution]
+- Local application URL: http://127.0.0.1:8000
+- Tested source: commit `1b73cec` (application source unchanged by this documentation update)
+- Repository: https://github.com/Amogh-Hegde/Software-Testing-Portfolio
 
 ## Objectives
 Plan testing, apply black-box design techniques, execute repeatable tests, record defects with evidence, and demonstrate automation through meaningful GitHub activity.
@@ -24,7 +32,7 @@ The selected system manages students, courses, attendance entries, attendance pe
 | [04_Defect_Reports](04_Defect_Reports/Defect_Register.md) | Defect template and illustrative example |
 | [05_Test_Automation](05_Test_Automation/README.md) | Executable Python unittest reference model |
 | [06_Test_Reports](06_Test_Reports/Test_Summary.md) | Manual status and automation evidence |
-| [07_Screenshots](07_Screenshots/README.md) | Evidence capture checklist |
+| [07_Screenshots](07_Screenshots/README.md) | Captured application screenshots and evidence index |
 
 Start with [Demo_Guide.md](Demo_Guide.md). Run automation with `python3 -m unittest discover -s 05_Test_Automation -p 'test_*.py' -v`.
 
@@ -48,3 +56,8 @@ git remote add origin https://github.com/YOUR_USERNAME/Software-Testing-Portfoli
 git push -u origin main
 ```
 These commands create setup commits; future commits should reflect actual testing progress. Never backdate commits or upload passwords, tokens or identifiable student records. Use synthetic data and redact screenshots.
+
+## Application screenshots
+See [captured browser evidence](07_Screenshots/README.md) for six screenshots and their case references.
+
+![Attendance saved](07_Screenshots/02_attendance_saved.jpg)
