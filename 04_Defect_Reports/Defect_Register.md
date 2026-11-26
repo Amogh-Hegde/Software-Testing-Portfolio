@@ -1,5 +1,5 @@
 # Defect register
-Confirmed application defects: **0 observed in the 43-test application run on 25 November 2026**. All covered API scenarios passed. This does not prove absence of defects; see the test summary for coverage limits.
+Confirmed defects: **1 identified by log review on 26 November 2026; fixed and retested**. See [BUG-001: SQLite connection cleanup](BUG-001.md). All functional assertions in the original run passed, but its resource warnings were initially overlooked. The retest has 51 passing methods and no ResourceWarning output. No confirmed open defects remain from this investigation; untested behavior may still have defects.
 
 ## Copyable defect template
 - ID / title:

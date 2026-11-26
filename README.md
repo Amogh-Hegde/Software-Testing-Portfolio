@@ -39,7 +39,7 @@ Start with [Demo_Guide.md](Demo_Guide.md). Run automation with `python3 -m unitt
 ## Application and verified results
 The working local Python/SQLite application is included in [Application](Application/). Start with [RUN_AND_DEMO.md](RUN_AND_DEMO.md). No third-party packages are needed.
 
-On 25 November 2026, 43 actual application HTTP tests and 8 reference-model unit tests passed. See [test summary](06_Test_Reports/Test_Summary.md). Browser smoke checks verified faculty login and saving attendance. Full manual UI execution remains separate; original manual rows are still Not Run. No application defects were confirmed in this run; EXAMPLE-001 remains hypothetical.
+On 25 November 2026, 43 actual application HTTP tests and 8 reference-model unit tests passed. See [test summary](06_Test_Reports/Test_Summary.md). Browser smoke checks verified faculty login and saving attendance. Full manual UI execution remains separate; original manual rows are still Not Run. A subsequent review identified and fixed BUG-001 (unclosed database connections); the warning-enabled retest passed all 51 methods. See [BUG-001](04_Defect_Reports/BUG-001.md). EXAMPLE-001 remains hypothetical.
 
 ## GitHub setup and progress
 Create your account and an empty repository named **Software-Testing-Portfolio**. From this folder:
@@ -61,3 +61,6 @@ These commands create setup commits; future commits should reflect actual testin
 See [captured browser evidence](07_Screenshots/README.md) for six screenshots and their case references.
 
 ![Attendance saved](07_Screenshots/02_attendance_saved.jpg)
+
+## Assessment and viva
+Use [ASSESSMENT_AND_VIVA.md](ASSESSMENT_AND_VIVA.md) for the 20-mark criterion mapping, four main testing activities, case examples, faculty demonstration and viva answers. Current retest: APP-RUN-002; source fingerprint `4cf7a03c41df`.

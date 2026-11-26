@@ -18,3 +18,10 @@ Coverage includes login, active accounts, role/record access, student input boun
 
 ## Additional browser evidence
 UI-SCREENSHOT-001 on 25 November 2026 verified faculty login, attendance save, duplicate rejection, submission/locking, locked-edit rejection, student own-record display and cross-student denial. See [six captured screenshots](../07_Screenshots/README.md). These checks supplement the prior automated results; no automated suite was rerun for this documentation-only update.
+
+## APP-RUN-002 — cleanup defect retest, 26 November 2026
+Review of the original saved log identified BUG-001 (unclosed SQLite connections), despite passing functional tests. This supersedes the earlier statement that no confirmed defects were found. The original log is preserved as APP-RUN-001_Before_Fix.txt. Explicit connection cleanup was added to the application and test fixtures.
+
+Warning-enabled retest: **43/43 application tests and 8/8 reference tests passed; zero ResourceWarning entries**. Actual output: [APP-RUN-002_After_Fix.txt](APP-RUN-002_After_Fix.txt). The current Automation_Output.txt is a copy of that retest. [Retest register](../03_Test_Execution/Application_Retest.csv) preserves case traceability without overwriting APP-RUN-001. Confirmed defects: 1 fixed/retested; 0 confirmed open from this run. See [BUG-001](../04_Defect_Reports/BUG-001.md).
+
+Retest source fingerprint (app.py + index.html): `4cf7a03c41df`. Environment: Python 3.13.3, Darwin. Browser screenshots remain evidence from the pre-cleanup build; they were not recaptured for this backend-only lifecycle fix. Manual UI exit criteria remain separate.

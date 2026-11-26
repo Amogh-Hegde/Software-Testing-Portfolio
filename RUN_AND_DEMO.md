@@ -57,3 +57,5 @@ Fill student names, roll numbers, institution and faculty in README. Capture you
 - 03_Test_Execution/Application_Execution.csv: automated scenario results; UI-specific manual steps remain separately tracked.
 
 Known limits: no self-service account/password management, no session expiry beyond logout/server restart, no production TLS/rate limiting, no bulk attendance import, and no full browser regression suite. The server binds only to 127.0.0.1. Reports count saved records in Draft, Submitted and Locked states; locking controls editing, not report inclusion. Each student/course/date represents one conducted session, so multiple sessions on one day are outside this model.
+
+For assessment preparation and the real defect/fix/retest walkthrough, use [ASSESSMENT_AND_VIVA.md](ASSESSMENT_AND_VIVA.md). Current defect status and retest evidence are in BUG-001 and APP-RUN-002; the initial statement of no observed defects has been superseded by log review.

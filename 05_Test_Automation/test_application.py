@@ -1,3 +1,4 @@
+from contextlib import closing
 import csv,io,json,sqlite3,sys,tempfile,threading,unittest
 from datetime import date,timedelta
 from pathlib import Path
@@ -31,7 +32,7 @@ class ApplicationTests(unittest.TestCase):
   elif n in [6,7,12,13,14,15,16,17]:
    self.login('faculty01' if n==7 else 'admin01');sid={12:'',13:'A',14:'A'*20,15:'A'*21,16:'S001'}.get(n,'S004')
    self.assertEqual(self.req('/api/students',dict(id=sid,name='' if n==17 else 'Test'))[0],403 if n==7 else 409 if n==16 else 400 if n in [12,15,17] else 201)
-   with sqlite3.connect(self.db) as db:self.assertEqual(db.execute('SELECT COUNT(*) FROM students WHERE id=?',(sid,)).fetchone()[0],1 if n in [6,13,14,16] else 0)
+   with closing(sqlite3.connect(self.db)) as db, db:self.assertEqual(db.execute('SELECT COUNT(*) FROM students WHERE id=?',(sid,)).fetchone()[0],1 if n in [6,13,14,16] else 0)
   elif n in [8,9,10,18,19,20,21,22,23,24,25,26,27]:
    self.login('student01' if n==8 else 'faculty01');kw={}
    if n==10:kw['course']='CSE102'
@@ -41,12 +42,12 @@ class ApplicationTests(unittest.TestCase):
    if n==27:kw['student']='S003'
    if n==22:self.assertEqual(self.mark()[0],200)
    self.assertEqual(self.mark(**kw)[0],403 if n in [8,10] else 409 if n==22 else 400 if n in [20,21,25,26,27] else 200)
-   with sqlite3.connect(self.db) as db:self.assertEqual(db.execute('SELECT COUNT(*) FROM attendance').fetchone()[0],1 if n in [9,18,19,22,23,24] else 0)
+   with closing(sqlite3.connect(self.db)) as db, db:self.assertEqual(db.execute('SELECT COUNT(*) FROM attendance').fetchone()[0],1 if n in [9,18,19,22,23,24] else 0)
   elif n==11:
    self.login('student01');self.assertEqual(self.report('&student=S002')[0],403)
   elif 28<=n<=34:
    self.login();p,t=[(0,0),(0,20),(14,20),(15,20),(16,20),(20,20),(7499,10000)][n-28]
-   with sqlite3.connect(self.db) as db:db.executemany('INSERT INTO attendance VALUES(?,?,?,?,?)',[('S001','CSE101',str(self.today-timedelta(days=i)),'Present' if i<p else 'Absent','Locked') for i in range(t)])
+   with closing(sqlite3.connect(self.db)) as db, db:db.executemany('INSERT INTO attendance VALUES(?,?,?,?,?)',[('S001','CSE101',str(self.today-timedelta(days=i)),'Present' if i<p else 'Absent','Locked') for i in range(t)])
    code,result=self.report('&student=S001');self.assertEqual(code,200);s=result['summary'][0];self.assertEqual((s['present'],s['total']),(p,t));self.assertEqual(s['percentage'],None if not t else p*100/t);self.assertEqual(s['eligible'],t>0 and p*100>=t*75)
   elif 35<=n<=40:
    self.login();self.assertEqual(self.mark()[0],200)

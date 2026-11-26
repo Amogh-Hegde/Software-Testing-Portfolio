@@ -1,3 +1,4 @@
+from contextlib import closing
 """Local teaching application. Python standard library only."""
 import csv, hashlib, hmac, io, json, secrets, sqlite3
 from datetime import date
@@ -11,7 +12,7 @@ def password_hash(password, salt):
     return hashlib.pbkdf2_hmac('sha256', password.encode(), salt.encode(), 100000).hex()
 
 def initialize(path):
-    with sqlite3.connect(path) as db:
+    with closing(sqlite3.connect(path)) as db, db:
         db.executescript('''
         CREATE TABLE IF NOT EXISTS users(username TEXT PRIMARY KEY, salt TEXT, password TEXT, role TEXT, student TEXT, active INTEGER);
         CREATE TABLE IF NOT EXISTS students(id TEXT PRIMARY KEY, name TEXT NOT NULL);
@@ -65,7 +66,7 @@ def make_server(path,port=8000):
                     if length>10000:raise Problem(413,'Request too large')
                     data=json.loads(self.rfile.read(length))
                     if not isinstance(data,dict):raise Problem(400,'JSON object required')
-                with sqlite3.connect(path) as db:
+                with closing(sqlite3.connect(path)) as db, db:
                     db.row_factory=sqlite3.Row
                     cookie=SimpleCookie();cookie.load(self.headers.get('Cookie',''))
                     token=cookie['sid'].value if 'sid' in cookie else ''

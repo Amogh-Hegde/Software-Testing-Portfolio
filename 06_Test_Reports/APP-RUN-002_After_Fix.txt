@@ -1,0 +1,56 @@
+test_TC_001 (test_application.ApplicationTests.test_TC_001) ... ok
+test_TC_002 (test_application.ApplicationTests.test_TC_002) ... ok
+test_TC_003 (test_application.ApplicationTests.test_TC_003) ... ok
+test_TC_004 (test_application.ApplicationTests.test_TC_004) ... ok
+test_TC_005 (test_application.ApplicationTests.test_TC_005) ... ok
+test_TC_006 (test_application.ApplicationTests.test_TC_006) ... ok
+test_TC_007 (test_application.ApplicationTests.test_TC_007) ... ok
+test_TC_008 (test_application.ApplicationTests.test_TC_008) ... ok
+test_TC_009 (test_application.ApplicationTests.test_TC_009) ... ok
+test_TC_010 (test_application.ApplicationTests.test_TC_010) ... ok
+test_TC_011 (test_application.ApplicationTests.test_TC_011) ... ok
+test_TC_012 (test_application.ApplicationTests.test_TC_012) ... ok
+test_TC_013 (test_application.ApplicationTests.test_TC_013) ... ok
+test_TC_014 (test_application.ApplicationTests.test_TC_014) ... ok
+test_TC_015 (test_application.ApplicationTests.test_TC_015) ... ok
+test_TC_016 (test_application.ApplicationTests.test_TC_016) ... ok
+test_TC_017 (test_application.ApplicationTests.test_TC_017) ... ok
+test_TC_018 (test_application.ApplicationTests.test_TC_018) ... ok
+test_TC_019 (test_application.ApplicationTests.test_TC_019) ... ok
+test_TC_020 (test_application.ApplicationTests.test_TC_020) ... ok
+test_TC_021 (test_application.ApplicationTests.test_TC_021) ... ok
+test_TC_022 (test_application.ApplicationTests.test_TC_022) ... ok
+test_TC_023 (test_application.ApplicationTests.test_TC_023) ... ok
+test_TC_024 (test_application.ApplicationTests.test_TC_024) ... ok
+test_TC_025 (test_application.ApplicationTests.test_TC_025) ... ok
+test_TC_026 (test_application.ApplicationTests.test_TC_026) ... ok
+test_TC_027 (test_application.ApplicationTests.test_TC_027) ... ok
+test_TC_028 (test_application.ApplicationTests.test_TC_028) ... ok
+test_TC_029 (test_application.ApplicationTests.test_TC_029) ... ok
+test_TC_030 (test_application.ApplicationTests.test_TC_030) ... ok
+test_TC_031 (test_application.ApplicationTests.test_TC_031) ... ok
+test_TC_032 (test_application.ApplicationTests.test_TC_032) ... ok
+test_TC_033 (test_application.ApplicationTests.test_TC_033) ... ok
+test_TC_034 (test_application.ApplicationTests.test_TC_034) ... ok
+test_TC_035 (test_application.ApplicationTests.test_TC_035) ... ok
+test_TC_036 (test_application.ApplicationTests.test_TC_036) ... ok
+test_TC_037 (test_application.ApplicationTests.test_TC_037) ... ok
+test_TC_038 (test_application.ApplicationTests.test_TC_038) ... ok
+test_TC_039 (test_application.ApplicationTests.test_TC_039) ... ok
+test_TC_040 (test_application.ApplicationTests.test_TC_040) ... ok
+test_TC_041 (test_application.ApplicationTests.test_TC_041) ... ok
+test_TC_042 (test_application.ApplicationTests.test_TC_042) ... ok
+test_TC_043 (test_application.ApplicationTests.test_TC_043) ... ok
+test_above_threshold (test_attendance.AttendanceTests.test_above_threshold) ... ok
+test_all_absent (test_attendance.AttendanceTests.test_all_absent) ... ok
+test_below_threshold (test_attendance.AttendanceTests.test_below_threshold) ... ok
+test_exact_threshold (test_attendance.AttendanceTests.test_exact_threshold) ... ok
+test_full_attendance (test_attendance.AttendanceTests.test_full_attendance) ... ok
+test_invalid_counts (test_attendance.AttendanceTests.test_invalid_counts) ... ok
+test_no_rounding_into_eligibility (test_attendance.AttendanceTests.test_no_rounding_into_eligibility) ... ok
+test_zero_sessions (test_attendance.AttendanceTests.test_zero_sessions) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 6.377s
+
+OK
