@@ -7,3 +7,9 @@ __pycache__/
 *.sqlite3
 *.sqlite3-*
 *.db
+
+# Local-only guides
+/ASSESSMENT_AND_VIVA.md
+/Demo_Guide.md
+/RUN_AND_DEMO.md
+/03_Test_Execution/Execution_Guide.md
